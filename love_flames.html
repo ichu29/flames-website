@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Love FLAMES + Games</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background: #ffebf0;
+        overflow-x: hidden;
+        text-align: center;
+        position: relative;
+    }
+
+    h1 {
+        color: #ff3366;
+        margin-top: 30px;
+        font-size: 3em;
+        text-shadow: 2px 2px 5px #ff99aa;
+    }
+
+    .container, .quiz-container, .lucky-container {
+        margin-top: 50px;
+        padding: 20px;
+        border-radius: 15px;
+        background-color: #ffe6f0;
+        display: inline-block;
+        box-shadow: 0px 5px 15px rgba(255,0,102,0.3);
+    }
+
+    input[type="text"], select {
+        padding: 10px;
+        margin: 10px;
+        width: 220px;
+        border-radius: 5px;
+        border: 1px solid #ff6699;
+        font-size: 1em;
+    }
+
+    button {
+        padding: 12px 25px;
+        background-color: #ff3366;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1em;
+        margin-top: 10px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ff6699;
+        transform: scale(1.1);
+    }
+
+    #result, #percentage, #quizResult, #luckyResult {
+        margin-top: 20px;
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #cc0033;
+        opacity: 0;
+        transition: opacity 1s;
+    }
+
+    .heart {
+        position: fixed;
+        width: 20px;
+        height: 20px;
+        background-color: #ff3366;
+        transform: rotate(-45deg);
+        animation: float 7s linear infinite;
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #ff3366;
+        border-radius: 50%;
+    }
+
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart::after {
+        top: 0;
+        left: 10px;
+    }
+
+    @keyframes float {
+        0% {transform: translateY(0) rotate(-45deg); opacity:0.7;}
+        50% {opacity:1;}
+        100% {transform: translateY(-800px) rotate(-45deg); opacity:0;}
+    }
+
+    hr {
+        margin: 50px 0;
+        border: 1px dashed #ff6699;
+    }
+</style>
+</head>
+<body>
+
+<h1>💖 KADHALA ILLE MODHALA 💖</h1>
+
+<div class="container">
+    <input type="text" id="name1" placeholder="Your Name">
+    <input type="text" id="name2" placeholder="Partner Name">
+    <br>
+    <button onclick="calculateFlames()">Check FLAMES</button>
+</div>
+
+<div id="result"></div>
+<div id="percentage"></div>
+
+<hr>
+
+<h2>💌 Love Quiz Game 💌</h2>
+<div class="quiz-container">
+    <label>Q1: Ninge romantic person ahh?</label><br>
+    <select id="q1">
+        <option value="3">Always</option>
+        <option value="2">Sometimes</option>
+        <option value="0">Rarely</option>
+    </select><br>
+
+    <label>Q2: Unge partner koode athigema sande varumma?</label><br>
+    <select id="q2">
+        <option value="3">Yes</option>
+        <option value="1">Depends</option>
+        <option value="0">No</option>
+    </select><br>
+
+    <label>Q3: Unge partner ku honest ah irukingella?</label><br>
+    <select id="q3">
+        <option value="3">Always</option>
+        <option value="1">Sometimes</option>
+        <option value="0">Rarely</option>
+    </select><br>
+
+    <button onclick="calculateQuiz()">Check Score</button>
+</div>
+
+<div id="quizResult"></div>
+
+<hr>
+
+<h2>🍀 Lucky Number Game 🍀</h2>
+<div class="lucky-container">
+    <button onclick="generateLuckyNumber()">Get Your Lucky Number</button>
+</div>
+
+<div id="luckyResult"></div>
+
+<script>
+    function createHeart() {
+        let heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+        heart.style.width = heart.style.height = 10 + Math.random() * 20 + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 7000);
+    }
+    setInterval(createHeart, 300);
+
+    function calculateFlames() {
+        let name1 = document.getElementById('name1').value.toLowerCase().replace(/\s/g, '');
+        let name2 = document.getElementById('name2').value.toLowerCase().replace(/\s/g, '');
+        if(name1 === '' || name2 === '') { alert('Please enter both names!'); return; }
+
+        let name1Arr = name1.split('');
+        let name2Arr = name2.split('');
+
+        for(let i=0;i<name1Arr.length;i++){
+            let index = name2Arr.indexOf(name1Arr[i]);
+            if(index!==-1){ name1Arr[i]=''; name2Arr[index]=''; }
+        }
+
+        let count = name1Arr.join('').length + name2Arr.join('').length;
+
+        let flames = ['ANNOYING','Love','ONE SIDE','BREAK UP','CRUSH','Sibling'];
+        let index = 0;
+        while(flames.length>1){
+            index = (index+count-1)%flames.length;
+            flames.splice(index,1);
+        }
+
+        let maxLen = Math.max(name1.length, name2.length);
+        let percent = Math.max(0,100-Math.floor((count/(maxLen*2))*100));
+        percent = Math.min(percent,100);
+
+        let resultDiv = document.getElementById('result');
+        let percentageDiv = document.getElementById('percentage');
+        resultDiv.style.opacity=0; percentageDiv.style.opacity=0;
+        resultDiv.innerHTML = `Your FLAMES Result is: <span style="color:#ff3366">${flames[0]}</span>`;
+        percentageDiv.innerHTML = `Compatibility: <span style="color:#ff3366">${percent}%</span>`;
+        setTimeout(()=>{ resultDiv.style.opacity=1; percentageDiv.style.opacity=1; },100);
+    }
+
+    function calculateQuiz(){
+        let q1 = parseInt(document.getElementById('q1').value);
+        let q2 = parseInt(document.getElementById('q2').value);
+        let q3 = parseInt(document.getElementById('q3').value);
+        let score = q1 + q2 + q3;
+        let quizDiv = document.getElementById('quizResult');
+        quizDiv.style.opacity=0;
+        let message = '';
+        if(score>=7) message='Excellent Love Connection ❤️';
+        else if(score>=4) message='Good Love Bond 💕';
+        else message='Needs Work 😢';
+        quizDiv.innerHTML=`Your Quiz Score: ${score}/9 - ${message}`;
+        setTimeout(()=>{ quizDiv.style.opacity=1; },100);
+    }
+
+    function generateLuckyNumber(){
+        let number = Math.floor(Math.random()*100)+1;
+        let luckyDiv = document.getElementById('luckyResult');
+        luckyDiv.style.opacity=0;
+        luckyDiv.innerHTML=`Your Lucky Love Number Today: <span style="color:#ff3366">${number}</span>`;
+        setTimeout(()=>{ luckyDiv.style.opacity=1; },100);
+    }
+</script>
+
+<!-- 🔊 BACKGROUND MUSIC (Added safely — nothing else changed) -->
+<audio id="bgm" loop>
+    <source src="1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.body.addEventListener('click', function() {
+    let bgm = document.getElementById("bgm");
+    bgm.volume = 0.4;
+    bgm.play();
+}, { once: true });
+</script>
+
+</body>
+</html>
